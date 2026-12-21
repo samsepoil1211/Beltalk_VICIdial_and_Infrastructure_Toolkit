@@ -1,0 +1,28 @@
+# cluster.conf - copy to cluster.conf and edit. Sourced by cluster_deploy.sh (plain bash variables).
+
+# How to reach the servers (key-based root SSH from the machine you run cluster_deploy.sh on).
+SSH_USER=root
+SSH_PORT=22
+SSH_KEY=""                      # optional: path to the private key, e.g. /root/.ssh/id_ed25519
+
+# Asterisk nodes: the servers that run the calls and keep the recordings (space separated IPs/hostnames).
+NODES="10.0.0.11 10.0.0.12 10.0.0.13"
+
+# Server(s) that serve the AGENT WEB (vdc_db_query.php, manual dialing). In a VICIdial cluster this is
+# usually the DB/web server and NOT an Asterisk node. Leave empty if the nodes serve the agent web themselves.
+WEB="10.0.0.2"
+
+# Which profile to install:  native = only re-align VICIdial's own S_ stereo files
+#                            full   = source patches + gateway merge + re-align (for MEETME servers without native stereo)
+PROFILE=full
+
+# Only calls starting at/after this are processed (YYYYmmddHHMMSS). Empty = the moment you run "install".
+SINCE=""
+
+# 1 = ALSO set the DB flags (system_settings.stereo_recording=1, all in-groups and campaigns = CUSTOMER).
+# The DB is shared, so this runs ONCE, on DB_RUNNER. Old values are saved on that server and restored by rollback.
+ENABLE_DB=0
+DB_RUNNER=""                    # empty = first WEB host, else first node
+
+# 1 = recording links are https:// (default VICIdial style); 0 = http://
+HTTPS=1
